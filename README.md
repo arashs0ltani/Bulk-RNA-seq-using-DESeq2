@@ -194,7 +194,7 @@ ggplot(pca_df, aes(PC1, PC2, color = condition)) +
   theme_minimal()
 ```
 
-![](README_files/figure-gfm/PC1vsPC2-1.png)<!-- -->
+![](Images/PC1vsPC2-1.png)<!-- -->
 
 ### Dispersion and Size Factors
 
@@ -205,7 +205,7 @@ data.
 plotDispEsts(dds)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](Images/unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
 dds_SizeFactors <- data.frame(SizeFactors = sizeFactors(dds), LibSizes = colSums(counts(dds)))
@@ -229,7 +229,7 @@ ggplot(dds_SizeFactors, aes(x = SizeFactors, y = LibSizes)) +
   )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
+![](Images/unnamed-chunk-17-1.png)<!-- -->
 
 ### Normalized Counts
 
@@ -279,7 +279,7 @@ pheatmap((sample_cor),
          border_color = NA)
 ```
 
-![](README_files/figure-gfm/heatmap_sample_correlation-1.png)<!-- -->
+![](Images/heatmap_sample_correlation-1.png)<!-- -->
 
 ``` r
 # to ensure that the fold change will be calculated using the Normal as the base line
@@ -373,7 +373,7 @@ ggplot(d, aes(x = condition, y = count, color = condition)) +
   theme(plot.title = element_text(hjust = 0.5))
 ```
 
-![](README_files/figure-gfm/Count_plot-1.png)<!-- -->
+![](Images/Count_plot-1.png)<!-- -->
 
 ``` r
 # Create a tibble of results
@@ -399,7 +399,7 @@ legend("topright", legend = c("LFC > 1.5", "LFC < -1.5"),  col = "red",
        lty = 1, lwd = 2, bty = "n")
 ```
 
-![](README_files/figure-gfm/MA_plot-1.png)<!-- -->
+![](Images/MA_plot-1.png)<!-- -->
 
 ### Volcano Plot
 
@@ -471,7 +471,7 @@ ggplot(res_tb, aes(x = log2FoldChange, y = -log10(padj))) +
              colour="grey30", linewidth = 0.4)
 ```
 
-<img src="README_files/figure-gfm/volcano_plot-1.png" style="display: block; margin: auto;" />
+<img src="Images/volcano_plot-1.png" style="display: block; margin: auto;" />
 
 ### Visualization of Normalized Counts for the Top 50 Most Significant Differentially Expressed Genes
 
@@ -518,7 +518,7 @@ ggplot(gathered_50_sig2) +
   theme(plot.title = element_text(hjust = 0.5))
 ```
 
-![](README_files/figure-gfm/ScatterPlot_Top50_DEGs_Exp-1.png)<!-- -->
+![](Images/ScatterPlot_Top50_DEGs_Exp-1.png)<!-- -->
 
 ### Heatmap: Top 50 DEGs by \|log2FC\| \> 3 and padj \< 0.05
 
@@ -584,7 +584,7 @@ p <- pheatmap(
 )
 ```
 
-![](README_files/figure-gfm/Heatmap_Top50_DEGs_padj0.05_LFC3_vst-1.png)<!-- -->
+![](Images/Heatmap_Top50_DEGs_padj0.05_LFC3_vst-1.png)<!-- -->
 
 ### Visualization of Top 50 DEG Expression in Tumor Tissue
 
@@ -640,7 +640,7 @@ ggplot(tumorda, aes(reorder(gene_name, count, median), count, fill = gene_name))
   )
 ```
 
-![](README_files/figure-gfm/boxplot_top50_genes-1.png)<!-- -->
+![](Images/boxplot_top50_genes-1.png)<!-- -->
 
 ``` r
 sessionInfo()
@@ -726,3 +726,4 @@ sessionInfo()
     ## [85] memoise_2.0.1               htmltools_0.5.8.1          
     ## [87] lifecycle_1.0.4             httr_1.4.7                 
     ## [89] bit64_4.6.0-1               MASS_7.3-65
+
